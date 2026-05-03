@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Alpha Recovery – Integrations</title>
+
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body data-page="integrations">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">A</div>
+      <div class="brand-title"><h2>Alpha Recovery</h2><small>CRM SYSTEM</small></div>
+    </div>
+    <div class="search-box"><input placeholder="Search everything..."><span>⌘K</span></div>
+    <nav class="menu">
+      <a data-page="dashboard" href="dashboard.html" data-icon="🏠">Dashboard</a>
+      <a data-page="clients" href="clients.html" data-icon="🏢">Clients (Creditors)</a>
+      <a data-page="debtors" href="debtors.html" data-icon="👤">Debtors</a>
+      <a data-page="debts" href="debts-accounts.html" data-icon="💳">Debts & Accounts</a>
+      <a data-page="matters" href="matters.html" data-icon="📂">Matters</a>
+      <a data-page="payments" href="payments-ledgers.html" data-icon="💰">Payments Ledgers</a>
+      <a data-page="communications" href="communications-log.html" data-icon="💬">Communications Log</a>
+      <a data-page="queue" href="work-queue.html" data-icon="📋">Work Queue</a>
+      <a data-page="ptp" href="ptp-tracker.html" data-icon="🤝">PTP Tracker</a>
+      <a data-page="tracing" href="tracing-bucket.html" data-icon="🔍">Tracing Bucket</a>
+      <a data-page="prelegal" href="pre-legal.html" data-icon="⚖️">Pre-Legal</a>
+      <a data-page="legal" href="legal-matters.html" data-icon="📜">Legal Matters</a>
+      <a data-page="reports" href="reports.html" data-icon="📊">Reports</a>
+      <a data-page="inquiries" href="inquiries.html" data-icon="✉️">Inquiries</a>
+      <a data-page="import" href="import.html" data-icon="⬇️">Import</a>
+      <a data-page="integrations" href="integrations.html" data-icon="🔗">Integrations</a>
+      <a data-page="users" href="users.html" data-icon="👥">Users</a>
+    </nav>
+    <div class="sidebar-footer"><strong>Daniel</strong><span>ADMIN</span><p style="margin-top:12px; cursor:pointer; color:#fff;">Sign Out</p></div>
+  </div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <div class="header">
+        <h1>Integrations</h1>
+        <div class="subtitle">
+            Connect credit bureaus, messaging services, payment systems, and automation tools.
+        </div>
+    </div>
+
+    <div class="webhook">
+        <h3>Inbound Webhook Endpoint</h3>
+        <code>POST https://alpharecoverys.com/api/webhooks/inbound</code>
+        <p style="margin-top:10px;color:#64748b;">
+            Headers: X-Tenant-ID | Events: sms.delivered, sms.failed, call.completed, ivr.result, payment.received
+        </p>
+    </div>
+
+    <!-- GRID -->
+    <div class="grid">
+
+        <div class="square-card" onclick="openIntegration('itc')">
+            <div>
+                <h3>Credit Bureau (ITC)</h3>
+                <p>Debtor credit checks, trace data, credit listing, and scoring.</p>
+            </div>
+            <div class="card-footer">
+                <span class="badge">Credit</span>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+            </div>
+        </div>
+
+        <div class="square-card" onclick="openIntegration('experian')">
+            <div>
+                <h3>Experian Reports</h3>
+                <p>Fetch credit bureau reports directly into the debtor profile.</p>
+            </div>
+            <div class="card-footer">
+                <span class="badge">Credit</span>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+            </div>
+        </div>
+
+        <div class="square-card" onclick="openIntegration('webhook')">
+            <div>
+                <h3>Custom Webhook</h3>
+                <p>Integrate third-party platforms with inbound/outbound triggers.</p>
+            </div>
+            <div class="card-footer">
+                <span class="badge">Automation</span>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+        </div>
+
+        <div class="square-card" onclick="openIntegration('sms')">
+            <div>
+                <h3>SMS Gateway</h3>
+                <p>Automated debtor SMS reminders, confirmations, and PTP notifications.</p>
+            </div>
+            <div class="card-footer">
+                <span class="badge">Messaging</span>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+        </div>
+
+        <div class="square-card" onclick="openIntegration('email')">
+            <div>
+                <h3>Email Service</h3>
+                <p>Automated LOD delivery, statements, correspondence, and attachments.</p>
+            </div>
+            <div class="card-footer">
+                <span class="badge">Messaging</span>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+            </div>
+        </div>
+
+        <div class="square-card" onclick="openIntegration('whatsapp')">
+            <div>
+                <h3>WhatsApp Business</h3>
+                <p>Send debtor updates, payment reminders, and automated support messages.</p>
+            </div>
+            <div class="card-footer">
+                <span class="badge">Messaging</span>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+            </div>
+        </div>
+
+        <div class="square-card" onclick="openIntegration('debicheck')">
+            <div>
+                <h3>DebiCheck / Debit Order</h3>
+                <p>Debit order processing, mandate validation, and recurring collections.</p>
+            </div>
+            <div class="card-footer">
+                <span class="badge">Payments</span>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+        </div>
+
+        <div class="square-card" onclick="openIntegration('payfast')">
+            <div>
+                <h3>PayFast</h3>
+                <p>Accept online card and EFT payments directly through the debtor portal.</p>
+            </div>
+            <div class="card-footer">
+                <span class="badge">Payments</span>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+            </div>
+        </div>
+
+        <div class="square-card" onclick="openIntegration('bankparser')">
+            <div>
+                <h3>Bank Statement Parser</h3>
+                <p>Auto-import bank statements and match debtor payments automatically.</p>
+            </div>
+            <div class="card-footer">
+                <span class="badge">Finance</span>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+            </div>
+        </div>
+
+        <div class="square-card" onclick="openIntegration('ai')">
+            <div>
+                <h3>AI Call Transcriber</h3>
+                <p>Transcribe calls automatically and store notes inside the account timeline.</p>
+            </div>
+            <div class="card-footer">
+                <span class="badge">AI</span>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+            </div>
+        </div>
+
+        <div class="square-card" onclick="openIntegration('docs')">
+            <div>
+                <h3>Document Generator</h3>
+                <p>Auto-generate summons, letters of demand, and legal documentation.</p>
+            </div>
+            <div class="card-footer">
+                <span class="badge">Legal</span>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+            </div>
+        </div>
+
+        <div class="square-card" onclick="openIntegration('ivr')">
+            <div>
+                <h3>Voice Dialer (IVR)</h3>
+                <p>Automated dialer system for debtor call routing and IVR collections.</p>
+            </div>
+            <div class="card-footer">
+                <span class="badge">Calls</span>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2 id="modalTitle"></h2>
+            <span class="close-btn" onclick="closeModal()">✖</span>
+        </div>
+
+        <p class="modal-desc" id="modalDesc"></p>
+
+        <div id="modalFields"></div>
+
+        <div class="modal-actions">
+            <button class="btn-save">Save Settings</button>
+            <button class="btn-test">Test Connection</button>
+            <button class="btn-cancel" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const integrationForms = {
+    itc: {
+        title: "Credit Bureau (ITC)",
+        desc: "Configure ITC integration for credit checks and trace data.",
+        fields: `
+            <div class="form-group">
+                <label>API Key</label>
+                <input type="text" placeholder="Enter ITC API Key">
+            </div>
+            <div class="form-group">
+                <label>Client ID</label>
+                <input type="text" placeholder="Enter ITC Client ID">
+            </div>
+            <div class="form-group">
+                <label>Environment</label>
+                <select>
+                    <option>Production</option>
+                    <option>Sandbox</option>
+                </select>
+            </div>
+        `
+    },
+
+    experian: {
+        title: "Experian Reports",
+        desc: "Connect Experian to fetch debtor credit reports automatically.",
+        fields: `
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" placeholder="Enter Experian username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" placeholder="Enter password">
+            </div>
+            <div class="form-group">
+                <label>Report Type</label>
+                <select>
+                    <option>Basic Report</option>
+                    <option>Full Report</option>
+                    <option>Trace Report</option>
+                </select>
+            </div>
+        `
+    },
+
+    webhook: {
+        title: "Custom Webhook",
+        desc: "Set outbound webhook events for external systems.",
+        fields: `
+            <div class="form-group">
+                <label>Webhook URL</label>
+                <input type="text" placeholder="https://example.com/webhook">
+            </div>
+            <div class="form-group">
+                <label>Secret Token</label>
+                <input type="text" placeholder="Optional security token">
+            </div>
+            <div class="form-group">
+                <label>Events</label>
+                <textarea placeholder="payment.received, sms.failed, call.completed"></textarea>
+            </div>
+        `
+    },
+
+    sms: {
+        title: "SMS Gateway",
+        desc: "Configure SMS provider for debtor notifications and reminders.",
+        fields: `
+            <div class="form-group">
+                <label>Provider Name</label>
+                <input type="text" placeholder="e.g. Twilio / BulkSMS">
+            </div>
+            <div class="form-group">
+                <label>API Token</label>
+                <input type="text" placeholder="Enter API Token">
+            </div>
+            <div class="form-group">
+                <label>Sender ID</label>
+                <input type="text" placeholder="e.g. ALPHA-REC">
+            </div>
+        `
+    },
+
+    email: {
+        title: "Email Service",
+        desc: "Configure SMTP / email automation settings.",
+        fields: `
+            <div class="form-group">
+                <label>SMTP Host</label>
+                <input type="text" placeholder="smtp.gmail.com">
+            </div>
+            <div class="form-group">
+                <label>SMTP Port</label>
+                <input type="number" placeholder="587">
+            </div>
+            <div class="form-group">
+                <label>Email Username</label>
+                <input type="text" placeholder="example@email.com">
+            </div>
+            <div class="form-group">
+                <label>Email Password</label>
+                <input type="password" placeholder="Enter password">
+            </div>
+        `
+    },
+
+    whatsapp: {
+        title: "WhatsApp Business",
+        desc: "Connect WhatsApp Business API for debtor communication.",
+        fields: `
+            <div class="form-group">
+                <label>Phone Number ID</label>
+                <input type="text" placeholder="Enter phone number ID">
+            </div>
+            <div class="form-group">
+                <label>Access Token</label>
+                <input type="text" placeholder="Enter access token">
+            </div>
+            <div class="form-group">
+                <label>Default Template Name</label>
+                <input type="text" placeholder="payment_reminder">
+            </div>
+        `
+    },
+
+    debicheck: {
+        title: "DebiCheck / Debit Order",
+        desc: "Setup debit order processing and mandate validation.",
+        fields: `
+            <div class="form-group">
+                <label>Service Provider</label>
+                <input type="text" placeholder="e.g. Netcash / Bankserv">
+            </div>
+            <div class="form-group">
+                <label>Merchant ID</label>
+                <input type="text" placeholder="Enter merchant ID">
+            </div>
+            <div class="form-group">
+                <label>Secret Key</label>
+                <input type="password" placeholder="Enter secret key">
+            </div>
+        `
+    },
+
+    payfast: {
+        title: "PayFast",
+        desc: "Accept card and EFT payments through PayFast.",
+        fields: `
+            <div class="form-group">
+                <label>Merchant ID</label>
+                <input type="text" placeholder="Enter merchant ID">
+            </div>
+            <div class="form-group">
+                <label>Merchant Key</label>
+                <input type="text" placeholder="Enter merchant key">
+            </div>
+            <div class="form-group">
+                <label>Passphrase</label>
+                <input type="password" placeholder="Enter passphrase">
+            </div>
+        `
+    },
+
+    bankparser: {
+        title: "Bank Statement Parser",
+        desc: "Auto-import and match bank statement payments.",
+        fields: `
+            <div class="form-group">
+                <label>Bank Type</label>
+                <select>
+                    <option>Standard Bank</option>
+                    <option>ABSA</option>
+                    <option>FNB</option>
+                    <option>Nedbank</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Upload Format</label>
+                <select>
+                    <option>CSV</option>
+                    <option>Excel</option>
+                    <option>PDF</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Matching Rule</label>
+                <textarea placeholder="Match using Reference / Account / Amount"></textarea>
+            </div>
+        `
+    },
+
+    ai: {
+        title: "AI Call Transcriber",
+        desc: "Enable AI call transcription and conversation summaries.",
+        fields: `
+            <div class="form-group">
+                <label>Provider</label>
+                <select>
+                    <option>OpenAI Whisper</option>
+                    <option>Google Speech-to-Text</option>
+                    <option>AWS Transcribe</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>API Key</label>
+                <input type="text" placeholder="Enter API Key">
+            </div>
+            <div class="form-group">
+                <label>Auto Summary Notes</label>
+                <select>
+                    <option>Enabled</option>
+                    <option>Disabled</option>
+                </select>
+            </div>
+        `
+    },
+
+    docs: {
+        title: "Document Generator",
+        desc: "Auto-generate legal documents and letters.",
+        fields: `
+            <div class="form-group">
+                <label>Template Folder Path</label>
+                <input type="text" placeholder="/templates/legal/">
+            </div>
+            <div class="form-group">
+                <label>Default Signature Name</label>
+                <input type="text" placeholder="Attorney / Manager Name">
+            </div>
+            <div class="form-group">
+                <label>Auto-Generate Summons</label>
+                <select>
+                    <option>Yes</option>
+                    <option>No</option>
+                </select>
+            </div>
+        `
+    },
+
+    ivr: {
+        title: "Voice Dialer (IVR)",
+        desc: "Configure automated dialer, call routing, and IVR workflows.",
+        fields: `
+            <div class="form-group">
+                <label>Dialer Provider</label>
+                <input type="text" placeholder="e.g. Mcomm / Twilio">
+            </div>
+            <div class="form-group">
+                <label>Caller ID</label>
+                <input type="text" placeholder="+27XXXXXXXXX">
+            </div>
+            <div class="form-group">
+                <label>Retry Attempts</label>
+                <input type="number" placeholder="3">
+            </div>
+        `
+    }
+};
+
+function openIntegration(key) {
+    const modal = document.getElementById("modal");
+    const data = integrationForms[key];
+
+    document.getElementById("modalTitle").innerText = data.title;
+    document.getElementById("modalDesc").innerText = data.desc;
+    document.getElementById("modalFields").innerHTML = data.fields;
+
+    modal.style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById("modal");
+    if (event.target === modal) {
+        closeModal();
+    }
+}
+</script>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

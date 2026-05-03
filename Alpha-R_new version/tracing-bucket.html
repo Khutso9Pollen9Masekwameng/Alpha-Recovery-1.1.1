@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alpha Recovery – Tracing Bucket</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="tracing">
+  <div class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">A</div>
+      <div class="brand-title"><h2>Alpha Recovery</h2><small>CRM SYSTEM</small></div>
+    </div>
+    <div class="search-box"><input placeholder="Search everything..."><span>⌘K</span></div>
+    <nav class="menu">
+      <a   data-page="dashboard" href="dashboard.html"  data-icon="🏠">Dashboard</a>
+      <a   data-page="clients" href="clients.html"  data-icon="🏢">Clients (Creditors)</a>
+      <a   data-page="debtors" href="debtors.html"  data-icon="👤">Debtors</a>
+      <a   data-page="debts" href="debts-accounts.html"  data-icon="💳">Debts & Accounts</a>
+      <a   data-page="matters" href="matters.html"  data-icon="📂">Matters</a>
+      <a   data-page="payments" href="payments-ledgers.html"  data-icon="💰">Payments Ledgers</a>
+      <a   data-page="communications" href="communications-log.html"  data-icon="💬">Communications Log</a>
+      <a   data-page="queue" href="work-queue.html"  data-icon="📋">Work Queue</a>
+      <a   data-page="ptp" href="ptp-tracker.html"  data-icon="🤝">PTP Tracker</a>
+      <a  class="active"  data-page="tracing" href="tracing-bucket.html"  data-icon="🔍">Tracing Bucket</a>
+      <a   data-page="prelegal" href="pre-legal.html"  data-icon="⚖️">Pre-Legal</a>
+      <a   data-page="legal" href="legal-matters.html"  data-icon="📜">Legal Matters</a>
+      <a   data-page="reports" href="reports.html"  data-icon="📊">Reports</a>
+      <a   data-page="inquiries" href="inquiries.html"  data-icon="✉️">Inquiries</a>
+      <a   data-page="import" href="import.html"  data-icon="⬇️">Import</a>
+      <a   data-page="integrations" href="integrations.html"  data-icon="🔗">Integrations</a>
+      <a   data-page="users" href="users.html"  data-icon="👥">Users</a>
+    </nav>
+    <div class="sidebar-footer"><strong>Daniel</strong><span>ADMIN</span><p style="margin-top:12px; cursor:pointer; color:#fff;">Sign Out</p></div>
+  </div>
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <h1>Tracing Bucket</h1>
+        <p>Manage skip-trace assignments, progress, and trace success across active investigations and untraceable accounts.</p>
+      </div>
+      <div class="page-actions"><button class="button">+ New Trace</button></div>
+    </div>
+    <div class="panel-row">
+      <div class="panel stat-card"><span class="label">Active Traces</span><span class="value">8</span></div>
+      <div class="panel stat-card"><span class="label">Successfully Traced</span><span class="value">1</span></div>
+      <div class="panel stat-card"><span class="label">Untraceable</span><span class="value">0</span></div>
+      <div class="panel stat-card"><span class="label">Trace Success Rate</span><span class="value">100%</span></div>
+    </div>
+    <div class="panel panel-list">
+      <div style="display:grid; gap:18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+        <div class="panel theme-card"><h3>New Trace</h3><div class="meta">WINGTIP CROSSING SHOPPING CENTRE (P)<br>COE1841 • Acc: 5018201185 • R 17,382,146.21</div><small>Source: Field Agent • Field Agent Needed to go out</small></div>
+        <div class="panel theme-card"><h3>In Progress</h3><div class="meta">VRESTHENA PTY LTD<br>COE1857 • Acc: 5018393997 • R 21,642,772.79</div><small>Source: ITC Lookup • Please trace</small></div>
+        <div class="panel theme-card"><h3>Address Found</h3><div class="meta">IMPACT - W/B LUGHAWE - 50174<br>COE1836 • Acc: 2060921928 • R 44,069,262.77</div><small>Source: Public Records • Address Found</small></div>
+        <div class="panel theme-card"><h3>Phone Found</h3><div class="meta">UNJANI CLINIC<br>COE561 • Acc: 2094276151 • R 2,003,553.43</div><small>Source: Internal Data • Phone contact details found</small></div>
+      </div>
+    </div>
+  </main>
+  <script src="assets/app.js"></script>
+</body>
+</html>

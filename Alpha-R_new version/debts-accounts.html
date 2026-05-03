@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Debt & Account Registry</title>
+
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="brand">
+        <div class="brand-logo">A</div>
+        <div class="brand-title"><h2>Alpha Recovery</h2><small>CRM SYSTEM</small></div>
+    </div>
+    <div class="search-box"><input placeholder="Search everything..."><span>⌘K</span></div>
+    <nav class="menu">
+      <a   data-page="dashboard" href="dashboard.html"  data-icon="🏠">Dashboard</a>
+      <a   data-page="clients" href="clients.html"  data-icon="🏢">Clients (Creditors)</a>
+      <a   data-page="debtors" href="debtors.html"  data-icon="👤">Debtors</a>
+      <a   data-page="debts" href="debts-accounts.html"  data-icon="💳">Debts & Accounts</a>
+      <a   data-page="matters" href="matters.html"  data-icon="📂">Matters</a>
+      <a   data-page="payments" href="payments-ledgers.html"  data-icon="💰">Payments Ledgers</a>
+      <a   data-page="communications" href="communications-log.html"  data-icon="💬">Communications Log</a>
+      <a   data-page="queue" href="work-queue.html"  data-icon="📋">Work Queue</a>
+      <a   data-page="ptp" href="ptp-tracker.html"  data-icon="🤝">PTP Tracker</a>
+      <a   data-page="tracing" href="tracing-bucket.html"  data-icon="🔍">Tracing Bucket</a>
+      <a   data-page="prelegal" href="pre-legal.html"  data-icon="⚖️">Pre-Legal</a>
+      <a   data-page="legal" href="legal-matters.html"  data-icon="📜">Legal Matters</a>
+      <a   data-page="reports" href="reports.html"  data-icon="📊">Reports</a>
+      <a  class="active"  data-page="inquiries" href="inquiries.html"  data-icon="✉️">Inquiries</a>
+      <a   data-page="import" href="import.html"  data-icon="⬇️">Import</a>
+      <a   data-page="integrations" href="integrations.html"  data-icon="🔗">Integrations</a>
+      <a   data-page="users" href="users.html"  data-icon="👥">Users</a>
+    </nav>
+    <div class="sidebar-footer"><strong>Daniel</strong><span>ADMIN</span><p style="margin-top:12px; cursor:pointer; color:#fff;">Sign Out</p></div>
+  </div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <!-- TOP HEADER -->
+    <div class="topbar">
+        <div>
+            <h1>Debt & Account Registry</h1>
+            <small>Search debtors, accounts, and linked matters</small>
+        </div>
+        <button class="handover-btn">+ Handover New Account</button>
+    </div>
+
+    <!-- CENTER SEARCH -->
+    <div class="search-area">
+        <div class="search-card">
+            <div class="search-card-header">
+                <h2>Quick debt & account search</h2>
+                <p>Find accounts, references, statuses, dates, and related activity.</p>
+            </div>
+            <div class="search-field">
+                <span class="search-icon">🔎</span>
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Search by name, reference, status, or date..."
+                    onkeyup="searchRef(event)"
+                />
+                <button type="button" onclick="searchRef()">Search</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN PAGE CONTENT -->
+    <div class="container">
+        <div id="content"><p class="search-hint">Start typing to search debts, accounts, statuses, and transactions.</p></div>
+    </div>
+
+</div>
+
+<script>
+const database = {
+    "HDV-1775047474671": {
+        name: "IMPACT - W/B LUGHAWE - 50174",
+        account: "5017900186",
+        email: "impactccp@amps.co.za",
+        phone: "0127638233",
+        total: "R 79,014,107.21",
+
+        debts: [
+            {
+                ref: "COE1837",
+                status: "PTP",
+                principal: "R 39,715,601.38",
+                interest: "R 2,627,758.28",
+                balance: "R 39,298,505.83"
+            },
+            {
+                ref: "HDV-1775047474671",
+                status: "Legal",
+                principal: "R 39,715,601.38",
+                interest: "R 365,601.15",
+                balance: "R 39,715,601.38"
+            }
+        ],
+
+        timeline: [
+            { title: "Section 129 Notice", desc: "Spoke to debtor", date: "15 Apr 2026" },
+            { title: "Final Demand", desc: "Pending", date: "15 Apr 2026" },
+            { title: "Email", desc: "Bounced", date: "01 Apr 2026" },
+            { title: "Summons Issued", desc: "Completed", date: "01 Apr 2026" },
+            { title: "Payment Received", desc: "R 417,095.55 via EFT", date: "19 Feb 2026" }
+        ]
+    }
+};
+
+function searchRef(event) {
+    const query = document.getElementById("search").value.trim().toLowerCase();
+    const content = document.getElementById("content");
+
+    if (event && event.key === "Enter") {
+        event.preventDefault();
+    }
+
+    if (!query) {
+        content.innerHTML = '<p class="search-hint">Start typing to search debts, accounts, statuses, and transactions.</p>';
+        return;
+    }
+
+    const results = Object.values(database).filter(record => {
+        const haystack = [
+            record.name,
+            record.account,
+            record.email,
+            record.phone,
+            record.total,
+            record.debts.map(d => `${d.ref} ${d.status} ${d.principal} ${d.interest} ${d.balance}`).join(" "),
+            record.timeline.map(t => `${t.title} ${t.desc} ${t.date}`).join(" ")
+        ].join(" ").toLowerCase();
+        return haystack.includes(query);
+    });
+
+    if (!results.length) {
+        content.innerHTML = `<p class="no-results">No results found for “${query}”.</p>`;
+        return;
+    }
+
+    content.innerHTML = results.map(data => `
+        <div class="card">
+            <div class="total">${data.total}</div>
+            <h2>${data.name}</h2>
+            <p><strong>Account:</strong> ${data.account}</p>
+            <p><strong>Email:</strong> ${data.email}</p>
+            <p><strong>Phone:</strong> ${data.phone}</p>
+            <div class="actions">
+                <button style="background:#16a34a;">Call</button>
+                <button style="background:#2563eb;">SMS</button>
+                <button style="background:#f59e0b;">Email</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Linked Debts</h3>
+            <table>
+                <tr>
+                    <th>Ref</th>
+                    <th>Status</th>
+                    <th>Principal</th>
+                    <th>Interest</th>
+                    <th>Balance</th>
+                </tr>
+                ${data.debts.map(d => `
+                    <tr>
+                        <td>${d.ref}</td>
+                        <td>${d.status}</td>
+                        <td>${d.principal}</td>
+                        <td>${d.interest}</td>
+                        <td>${d.balance}</td>
+                    </tr>
+                `).join("")}
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>Activity Timeline</h3>
+            ${data.timeline.map(t => `
+                <div class="timeline-item">
+                    <strong>${t.title}</strong><br>
+                    ${t.desc}<br>
+                    <small>${t.date}</small>
+                </div>
+            `).join("")}
+        </div>
+    `).join("");
+}
+</script>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

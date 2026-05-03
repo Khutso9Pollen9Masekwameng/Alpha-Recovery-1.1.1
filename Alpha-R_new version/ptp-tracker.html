@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alpha Recovery – PTP Tracker</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="ptp">
+  <div class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">A</div>
+      <div class="brand-title"><h2>Alpha Recovery</h2><small>CRM SYSTEM</small></div>
+    </div>
+    <div class="search-box"><input placeholder="Search everything..."><span>⌘K</span></div>
+    <nav class="menu">
+      <a   data-page="dashboard" href="dashboard.html"  data-icon="🏠">Dashboard</a>
+      <a   data-page="clients" href="clients.html"  data-icon="🏢">Clients (Creditors)</a>
+      <a   data-page="debtors" href="debtors.html"  data-icon="👤">Debtors</a>
+      <a   data-page="debts" href="debts-accounts.html"  data-icon="💳">Debts & Accounts</a>
+      <a   data-page="matters" href="matters.html"  data-icon="📂">Matters</a>
+      <a   data-page="payments" href="payments-ledgers.html"  data-icon="💰">Payments Ledgers</a>
+      <a   data-page="communications" href="communications-log.html"  data-icon="💬">Communications Log</a>
+      <a   data-page="queue" href="work-queue.html"  data-icon="📋">Work Queue</a>
+      <a  class="active"  data-page="ptp" href="ptp-tracker.html"  data-icon="🤝">PTP Tracker</a>
+      <a   data-page="tracing" href="tracing-bucket.html"  data-icon="🔍">Tracing Bucket</a>
+      <a   data-page="prelegal" href="pre-legal.html"  data-icon="⚖️">Pre-Legal</a>
+      <a   data-page="legal" href="legal-matters.html"  data-icon="📜">Legal Matters</a>
+      <a   data-page="reports" href="reports.html"  data-icon="📊">Reports</a>
+      <a   data-page="inquiries" href="inquiries.html"  data-icon="✉️">Inquiries</a>
+      <a   data-page="import" href="import.html"  data-icon="⬇️">Import</a>
+      <a   data-page="integrations" href="integrations.html"  data-icon="🔗">Integrations</a>
+      <a   data-page="users" href="users.html"  data-icon="👥">Users</a>
+    </nav>
+    <div class="sidebar-footer"><strong>Daniel</strong><span>ADMIN</span><p style="margin-top:12px; cursor:pointer; color:#fff;">Sign Out</p></div>
+  </div>
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <h1>PTP Tracker</h1>
+        <p>Track promise to pay commitments across all debtors, with overdue status, kept payments, and missed schedules.</p>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="panel stat-card"><span class="label">All</span><span class="value">90</span></div>
+      <div class="panel stat-card"><span class="label">Pending</span><span class="value">89</span></div>
+      <div class="panel stat-card"><span class="label">Overdue</span><span class="value">89</span></div>
+      <div class="panel stat-card"><span class="label">Due Today</span><span class="value">0</span></div>
+      <div class="panel stat-card"><span class="label">Upcoming</span><span class="value">0</span></div>
+      <div class="panel stat-card"><span class="label">Kept</span><span class="value">1</span></div>
+      <div class="panel stat-card"><span class="label">Broken</span><span class="value">0</span></div>
+    </div>
+    <div class="panel table-card">
+      <input type="text" placeholder="Search by debtor name..." style="width:100%; padding:14px 16px; margin-bottom:18px; border-radius:16px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.04); color:var(--text); outline:none;">
+      <table class="table">
+        <thead><tr><th>Debtor</th><th>Promised Date</th><th>Amount</th><th>Status</th><th>Notes</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr><td>NKOANANYANA TRADING TRUST</td><td>30 Apr 2026</td><td>R 500,00</td><td><span class="badge success">Kept</span></td><td>payment via eft</td><td><span class="badge-pill">Kept</span><span class="badge-pill danger">Broken</span><span class="badge-pill secondary">Cancel</span></td></tr>
+          <tr><td>ASTRAL LOGISTICAL SERVICES PTY LTD</td><td>02 Dec 2025 • <strong style="color:var(--red);">OVERDUE</strong></td><td>R 546,306.33</td><td><span class="badge warning">Pending</span></td><td>Ref: COE174 — from debt schedule</td><td><span class="badge-pill">Kept</span><span class="badge-pill danger">Broken</span><span class="badge-pill secondary">Cancel</span></td></tr>
+          <tr><td>MAPCHIEF TRADING</td><td>02 Dec 2025 • <strong style="color:var(--red);">OVERDUE</strong></td><td>R 1,196,746.50</td><td><span class="badge warning">Pending</span></td><td>Ref: COE182 — from debt schedule</td><td><span class="badge-pill">Kept</span><span class="badge-pill danger">Broken</span><span class="badge-pill secondary">Cancel</span></td></tr>
+          <tr><td>THE SA NUCLEAR ENERGY CO LTD</td><td>02 Dec 2025 • <strong style="color:var(--red);">OVERDUE</strong></td><td>R 230,781.95</td><td><span class="badge warning">Pending</span></td><td>Ref: COE186 — from debt schedule</td><td><span class="badge-pill">Kept</span><span class="badge-pill danger">Broken</span><span class="badge-pill secondary">Cancel</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <script src="assets/app.js"></script>
+</body>
+</html>

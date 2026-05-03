@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alpha Recovery – Debtor Management</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="debtors">
+  <div class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">A</div>
+      <div class="brand-title"><h2>Alpha Recovery</h2><small>CRM SYSTEM</small></div>
+    </div>
+    <div class="search-box"><input placeholder="Search everything..."><span>⌘K</span></div>
+    <nav class="menu">
+      <a   data-page="dashboard" href="dashboard.html"  data-icon="🏠">Dashboard</a>
+      <a   data-page="clients" href="clients.html"  data-icon="🏢">Clients (Creditors)</a>
+      <a  class="active"  data-page="debtors" href="debtors.html"  data-icon="👤">Debtors</a>
+      <a   data-page="debts" href="debts-accounts.html"  data-icon="💳">Debts & Accounts</a>
+      <a   data-page="matters" href="matters.html"  data-icon="📂">Matters</a>
+      <a   data-page="payments" href="payments-ledgers.html"  data-icon="💰">Payments Ledgers</a>
+      <a   data-page="communications" href="communications-log.html"  data-icon="💬">Communications Log</a>
+      <a   data-page="queue" href="work-queue.html"  data-icon="📋">Work Queue</a>
+      <a   data-page="ptp" href="ptp-tracker.html"  data-icon="🤝">PTP Tracker</a>
+      <a   data-page="tracing" href="tracing-bucket.html"  data-icon="🔍">Tracing Bucket</a>
+      <a   data-page="prelegal" href="pre-legal.html"  data-icon="⚖️">Pre-Legal</a>
+      <a   data-page="legal" href="legal-matters.html"  data-icon="📜">Legal Matters</a>
+      <a   data-page="reports" href="reports.html"  data-icon="📊">Reports</a>
+      <a   data-page="inquiries" href="inquiries.html"  data-icon="✉️">Inquiries</a>
+      <a   data-page="import" href="import.html"  data-icon="⬇️">Import</a>
+      <a   data-page="integrations" href="integrations.html"  data-icon="🔗">Integrations</a>
+      <a   data-page="users" href="users.html"  data-icon="👥">Users</a>
+    </nav>
+    <div class="sidebar-footer"><strong>Daniel</strong><span>ADMIN</span><p style="margin-top:12px; cursor:pointer; color:#fff;">Sign Out</p></div>
+  </div>
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <h1>Debtor Management</h1>
+        <p>Search and manage debtor accounts, reference IDs, contact details, and account balances from a single view.</p>
+      </div>
+      <div class="page-actions"><button class="button">+ New Debtor</button></div>
+    </div>
+    <div class="panel table-card">
+      <input type="text" placeholder="Search by name, ID, email, or phone..." style="width:100%; padding:14px 16px; margin-bottom:18px; border-radius:16px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.04); color:var(--text); outline:none;">
+      <table class="table">
+        <thead><tr><th>Name</th><th>Contract Acc</th><th>ID / Reg</th><th>Contact</th></tr></thead>
+        <tbody>
+          <tr><td>IMPACT - W/B LUGHAWE - 50174</td><td><span class="badge info">5017900186</span></td><td>200202381307</td><td>impactccp@amps.co.za • 0127638233</td></tr>
+          <tr><td>AMOD MS</td><td><span class="badge info">5013051494</span></td><td>—</td><td>—</td></tr>
+          <tr><td>THE CORP SERV PROP MANAGEMENT</td><td><span class="badge info">6000015690</span></td><td>—</td><td>—</td></tr>
+          <tr><td>VRESTHENA PTY LTD</td><td><span class="badge info">5018393874</span></td><td>—</td><td>Dezi@438group.co.za • 0716062457</td></tr>
+          <tr><td>WESJAN HERWINNING BK</td><td><span class="badge info">5017956408</span></td><td>—</td><td>—</td></tr>
+          <tr><td>NORTH WEST DEVELOPMENT CORP PTY LTD</td><td><span class="badge info">5002778898</span></td><td>199900262507</td><td>—</td></tr>
+          <tr><td>UNIQON DEV PTY LTD</td><td><span class="badge info">5016805154</span></td><td>199702173707</td><td>ulana@uniqqon.co.za • 0128090262</td></tr>
+          <tr><td>TELKOM SA / TFMC</td><td><span class="badge info">6000015657</span></td><td>—</td><td>—</td></tr>
+          <tr><td>UNKNOWN BUFFELSDRIFT WILD-NATUUR</td><td><span class="badge info">7000065864</span></td><td>199601272007</td><td>malandj@icon.co.za • 0824485834</td></tr>
+          <tr><td>WATCH TOWER TRADING 10 PTY LTD</td><td><span class="badge info">4064277076</span></td><td>199900262507</td><td>0114550974 • 0878209911</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <script src="assets/app.js"></script>
+</body>
+</html>

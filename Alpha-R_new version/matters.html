@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alpha Recovery – Matter Management</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="matters">
+  <div class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">A</div>
+      <div class="brand-title"><h2>Alpha Recovery</h2><small>CRM SYSTEM</small></div>
+    </div>
+    <div class="search-box"><input placeholder="Search everything..."><span>⌘K</span></div>
+    <nav class="menu">
+      <a   data-page="dashboard" href="dashboard.html"  data-icon="🏠">Dashboard</a>
+      <a   data-page="clients" href="clients.html"  data-icon="🏢">Clients (Creditors)</a>
+      <a   data-page="debtors" href="debtors.html"  data-icon="👤">Debtors</a>
+      <a   data-page="debts" href="debts-accounts.html"  data-icon="💳">Debts & Accounts</a>
+      <a  class="active"  data-page="matters" href="matters.html"  data-icon="📂">Matters</a>
+      <a   data-page="payments" href="payments-ledgers.html"  data-icon="💰">Payments Ledgers</a>
+      <a   data-page="communications" href="communications-log.html"  data-icon="💬">Communications Log</a>
+      <a   data-page="queue" href="work-queue.html"  data-icon="📋">Work Queue</a>
+      <a   data-page="ptp" href="ptp-tracker.html"  data-icon="🤝">PTP Tracker</a>
+      <a   data-page="tracing" href="tracing-bucket.html"  data-icon="🔍">Tracing Bucket</a>
+      <a   data-page="prelegal" href="pre-legal.html"  data-icon="⚖️">Pre-Legal</a>
+      <a   data-page="legal" href="legal-matters.html"  data-icon="📜">Legal Matters</a>
+      <a   data-page="reports" href="reports.html"  data-icon="📊">Reports</a>
+      <a   data-page="inquiries" href="inquiries.html"  data-icon="✉️">Inquiries</a>
+      <a   data-page="import" href="import.html"  data-icon="⬇️">Import</a>
+      <a   data-page="integrations" href="integrations.html"  data-icon="🔗">Integrations</a>
+      <a   data-page="users" href="users.html"  data-icon="👥">Users</a>
+    </nav>
+    <div class="sidebar-footer"><strong>Daniel</strong><span>ADMIN</span><p style="margin-top:12px; cursor:pointer; color:#fff;">Sign Out</p></div>
+  </div>
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <h1>Matter Management</h1>
+        <p>Case files, legal matter records, and collections tracking for active accounts and new legal actions.</p>
+      </div>
+      <div class="page-actions"><button class="button">+ New Matter</button></div>
+    </div>
+    <div class="panel table-card">
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:18px;">
+        <input type="text" placeholder="Search matters..." style="flex:1; padding:14px 16px; border-radius:16px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.04); color:var(--text); outline:none;">
+        <select style="padding:14px 16px; border-radius:16px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.04); color:var(--text); min-width:180px;">
+          <option>All Types</option>
+        </select>
+      </div>
+      <table class="table">
+        <thead><tr><th>Matter #</th><th>Title</th><th>Type</th><th>Status</th><th>Priority</th><th>Outstanding</th><th>Opened</th><th>Next Action</th></tr></thead>
+        <tbody><tr><td colspan="8" style="padding:24px; color:var(--muted); text-align:center;">No matters found.</td></tr></tbody>
+      </table>
+    </div>
+  </main>
+  <script src="assets/app.js"></script>
+</body>
+</html>
